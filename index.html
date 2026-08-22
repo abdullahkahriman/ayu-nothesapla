@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYÜ Not Hesaplama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-mesh min-h-screen flex items-center justify-center p-4 font-sans text-slate-900 relative z-10">
+
+    <div class="bg-white/90 backdrop-blur-xl p-8 rounded-[2.5rem] shadow-2xl w-full max-w-md border border-white/20 relative mt-16">
+
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-32 h-32 pointer-events-none">
+            <svg viewBox="0 0 200 215" class="w-full h-full overflow-visible">
+                <circle cx="47" cy="56" r="22" fill="#7a3a0f"/><circle cx="47" cy="56" r="13" fill="#c47a45"/>
+                <circle cx="153" cy="56" r="22" fill="#7a3a0f"/><circle cx="153" cy="56" r="13" fill="#c47a45"/>
+                <circle cx="100" cy="118" r="68" fill="#A0522D"/>
+                <ellipse cx="100" cy="133" rx="40" ry="33" fill="#c47a45"/>
+                <g id="browsNormal">
+                    <path d="M67,86 Q76,80 85,86" stroke="#5D2E17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M115,86 Q124,80 133,86" stroke="#5D2E17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </g>
+                <g id="browsSad" opacity="0">
+                    <path d="M67,89 Q76,84 85,83" stroke="#5D2E17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M115,83 Q124,84 133,89" stroke="#5D2E17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </g>
+                <g id="browsHappy" opacity="0">
+                    <path d="M67,86 Q76,78 85,82" stroke="#5D2E17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M115,82 Q124,78 133,86" stroke="#5D2E17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </g>
+                <circle cx="76" cy="103" r="8" fill="#1a1a1a"/><circle cx="79" cy="100" r="2.5" fill="white"/>
+                <circle id="rightEyeOpen" cx="124" cy="103" r="8" fill="#1a1a1a"/><circle id="rightEyeShine" cx="127" cy="100" r="2.5" fill="white"/>
+                <circle id="cheekLeft" cx="61" cy="120" r="11" fill="#ff9999" opacity="0"/><circle id="cheekRight" cx="139" cy="120" r="11" fill="#ff9999" opacity="0"/>
+                <ellipse cx="100" cy="127" rx="11" ry="8" fill="#5D2E17"/>
+                <path id="mouthNormal" d="M88,143 Q100,152 112,143" stroke="#5D2E17" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path id="mouthHappy" d="M83,141 Q100,164 117,141" stroke="#5D2E17" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0"/>
+                <path id="mouthSad" d="M88,151 Q100,142 112,151" stroke="#5D2E17" stroke-width="3" fill="none" stroke-linecap="round" opacity="0"/>
+                <g id="tears" opacity="0">
+                    <ellipse cx="71" cy="116" rx="3.5" ry="5.5" fill="#60a5fa"/><ellipse cx="129" cy="116" rx="3.5" ry="5.5" fill="#60a5fa"/>
+                </g>
+                <g id="leftArm"><ellipse cx="28" cy="183" rx="18" ry="24" fill="#8B4513"/></g>
+                <g id="rightArm"><ellipse cx="172" cy="183" rx="18" ry="24" fill="#8B4513"/></g>
+            </svg>
+        </div>
+
+        <div class="flex items-center justify-center gap-2 mb-8">
+            <h1 class="text-2xl font-black text-slate-800 tracking-tight">AYÜ Not Hesaplama</h1>
+            <button id="infoBtn" onclick="document.getElementById('infoModal').classList.add('open')"
+                title="Hesaplama yöntemi"
+                class="w-6 h-6 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-600 font-black text-xs flex items-center justify-center transition-colors flex-shrink-0">
+                i
+            </button>
+        </div>
+
+        <div class="space-y-6">
+            <div>
+                <label class="block font-bold text-slate-500 mb-2 ml-1 uppercase text-[10px] tracking-widest">Vize Notu (%30)</label>
+                <input type="number" id="vize" autofocus placeholder="0 - 100"
+                    class="w-full p-4 text-lg border-2 border-slate-100 rounded-2xl focus:border-indigo-400 outline-none transition-all font-bold bg-white shadow-inner">
+            </div>
+            <div>
+                <label class="block font-bold text-slate-500 mb-2 ml-1 uppercase text-[10px] tracking-widest">Final Notu (%70)</label>
+                <input type="number" id="final" placeholder="0 - 100"
+                    class="w-full p-4 text-lg border-2 border-slate-100 rounded-2xl focus:border-indigo-400 outline-none transition-all font-bold bg-white shadow-inner">
+            </div>
+        </div>
+
+        <div id="results" class="mt-8 space-y-4 hidden">
+            <div class="p-4 bg-indigo-50 rounded-2xl border border-indigo-100">
+                <div class="flex justify-around items-center">
+                    <div class="text-center">
+                        <span class="block text-slate-400 text-[10px] font-bold uppercase">Doğrudan (CB)</span>
+                        <b id="reqCB" class="text-2xl text-indigo-800 font-black">-</b>
+                    </div>
+                    <div class="h-8 w-px bg-indigo-200"></div>
+                    <div class="text-center">
+                        <span class="block text-slate-400 text-[10px] font-bold uppercase">Şartlı (CC+)</span>
+                        <b id="reqCC" class="text-2xl text-indigo-800 font-black">-</b>
+                    </div>
+                </div>
+            </div>
+            <div id="statusBox" class="p-6 rounded-2xl border-2 hidden text-center shadow-lg transition-all duration-500">
+                <p id="totalScore" class="text-5xl font-black mb-2 tracking-tighter">-</p>
+                <p id="statusText" class="font-black uppercase text-xs tracking-[0.3em]"></p>
+            </div>
+        </div>
+
+        <p class="mt-6 text-[10px] text-slate-400 text-center font-medium leading-relaxed">
+            *Bilgi amaçlıdır. Resmî sonuçlar için
+            <a style="color:#4f46e5; text-decoration:underline" href="https://oys.yesevi.edu.tr/">AYÜ</a>
+            öğrenci sistemini kontrol edin.
+        </p>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="infoModal" onclick="if(event.target===this)this.classList.remove('open')">
+        <div id="infoModalBox">
+            <div class="flex items-center justify-between mb-2">
+                <div>
+                    <h2 class="text-base font-black text-slate-800 leading-tight">Hesaplama Yöntemi</h2>
+                    <p class="text-[10px] text-slate-400 mt-0.5">
+                        Ham puan = Vize×0,30 + Final×0,70 &nbsp;·&nbsp; ≥70 → CB &nbsp;·&nbsp; 60–69 → CC+ &nbsp;·&nbsp; &lt;60 → Kalır
+                    </p>
+                </div>
+                <button onclick="document.getElementById('infoModal').classList.remove('open')"
+                    class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 font-bold text-base flex items-center justify-center transition-colors flex-shrink-0 ml-2">
+                    ×
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th rowspan="2">VİZE<br>NOTU</th>
+                            <th rowspan="2">VİZE KATKI<br>(%30)</th>
+                            <th colspan="2">DOĞRUDAN GEÇ (CB)<br>Ham Puan ≥ 70</th>
+                            <th colspan="2">ŞARTLI GEÇ (CC+)<br>Ham Puan ≥ 60</th>
+                        </tr>
+                        <tr>
+                            <th>Not</th><th>Soru</th>
+                            <th>Not</th><th>Soru</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>100</td><td>30</td><td>57,14</td><td>12</td><td>42,86</td><td>9</td></tr>
+                        <tr><td>95</td><td>28,5</td><td>59,29</td><td>12</td><td>45,00</td><td>9</td></tr>
+                        <tr><td>90</td><td>27</td><td>61,43</td><td>13</td><td>47,14</td><td>10</td></tr>
+                        <tr><td>85</td><td>25,5</td><td>63,57</td><td>13</td><td>49,29</td><td>10</td></tr>
+                        <tr><td>80</td><td>24</td><td>65,71</td><td>14</td><td>51,43</td><td>11</td></tr>
+                        <tr><td>75</td><td>22,5</td><td>67,86</td><td>14</td><td>53,57</td><td>11</td></tr>
+                        <tr><td>70</td><td>21</td><td>70,00</td><td>14</td><td>55,71</td><td>12</td></tr>
+                        <tr><td>65</td><td>19,5</td><td>72,14</td><td>15</td><td>57,86</td><td>12</td></tr>
+                        <tr><td>60</td><td>18</td><td>74,29</td><td>15</td><td>60,00</td><td>12</td></tr>
+                        <tr><td>55</td><td>16,5</td><td>76,43</td><td>16</td><td>62,14</td><td>13</td></tr>
+                        <tr><td>50</td><td>15</td><td>78,57</td><td>16</td><td>64,29</td><td>13</td></tr>
+                        <tr><td>45</td><td>13,5</td><td>80,71</td><td>17</td><td>66,43</td><td>14</td></tr>
+                        <tr><td>40</td><td>12</td><td>82,86</td><td>17</td><td>68,57</td><td>14</td></tr>
+                        <tr><td>35</td><td>10,5</td><td>85,00</td><td>17</td><td>70,71</td><td>15</td></tr>
+                        <tr><td>30</td><td>9</td><td>87,14</td><td>18</td><td>72,86</td><td>15</td></tr>
+                        <tr><td>25</td><td>7,5</td><td>89,29</td><td>18</td><td>75,00</td><td>15</td></tr>
+                        <tr><td>20</td><td>6</td><td>91,43</td><td>19</td><td>77,14</td><td>16</td></tr>
+                        <tr><td>15</td><td>4,5</td><td>93,57</td><td>19</td><td>79,29</td><td>16</td></tr>
+                        <tr><td>10</td><td>3</td><td>95,71</td><td>20</td><td>81,43</td><td>17</td></tr>
+                        <tr><td>5</td><td>1,5</td><td>97,86</td><td>20</td><td>83,57</td><td>17</td></tr>
+                        <tr><td>0</td><td>0</td><td>100,00</td><td>20</td><td>85,71</td><td>18</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
