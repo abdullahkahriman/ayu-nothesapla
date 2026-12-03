@@ -1,6 +1,12 @@
 const vizeIn    = document.getElementById('vize');
 const finalIn   = document.getElementById('final');
-const results   = document.getElementById('results');
+const resultHint = document.getElementById('resultHint');
+const resetButton = document.getElementById('resetBtn');
+const methodDialog = document.getElementById('infoModal');
+const formatScore = new Intl.NumberFormat('tr-TR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+});
 const reqCB     = document.getElementById('reqCB');
 const reqCC     = document.getElementById('reqCC');
 const statusBox = document.getElementById('statusBox');
@@ -64,61 +70,75 @@ function setBearState(state) {
     }
 }
 
+function readGrade(input) {
+    const invalid = !input.validity.valid;
+    input.setAttribute('aria-invalid', String(invalid));
+    document.getElementById(input.id + 'Error').hidden = !invalid;
+    return invalid ? NaN : input.valueAsNumber;
+}
+
 function calculate() {
-    const vize  = parseFloat(vizeIn.value);
-    const final = parseFloat(finalIn.value);
+    const vize = readGrade(vizeIn);
+    const final = readGrade(finalIn);
+    const hasVize = Number.isFinite(vize);
+    const hasResult = hasVize && Number.isFinite(final);
 
-    if (isNaN(vize) || vize < 0 || vize > 100) {
-        results.classList.add('hidden');
-        resultState = 'idle';
-        return;
-    }
+    resetButton.disabled = [vizeIn, finalIn].every(input => !input.value && input.validity.valid);
+    resultHint.hidden = hasVize;
+    statusBox.hidden = !hasResult;
+    resultState = 'idle';
 
-    results.classList.remove('hidden');
+    const vizeContribution = vize * 0.3;
+    reqCB.textContent = hasVize ? formatScore.format((70 - vizeContribution) / 0.7) : '—';
+    reqCC.textContent = hasVize ? formatScore.format((60 - vizeContribution) / 0.7) : '—';
 
-    const vizeKatki = vize * 0.3;
-    const neededCB  = (70 - vizeKatki) / 0.7;
-    const neededCC  = (60 - vizeKatki) / 0.7;
+    if (!hasResult) return;
 
-    reqCB.innerText = neededCB > 100 ? 'X' : Math.max(0, neededCB).toFixed(2);
-    reqCC.innerText = neededCC > 100 ? 'X' : Math.max(0, neededCC).toFixed(2);
+    const total = Number((vizeContribution + final * 0.7).toFixed(2));
+    totalScore.textContent = formatScore.format(total);
+    statusBox.style.setProperty('--score', total + '%');
 
-    if (!isNaN(final) && final >= 0 && final <= 100) {
-        statusBox.classList.remove('hidden');
-
-        const total = (vizeKatki + final * 0.7).toFixed(2);
-        totalScore.innerText = total;
-
-        const base = 'p-6 rounded-2xl border-2 text-center shadow-lg transition-all duration-500 ';
-
-        if (total >= 60) {
-            resultState = 'happy';
-            statusBox.className = base + (total >= 70
-                ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                : 'bg-amber-50 border-amber-200 text-amber-700');
-            statusText.innerText = total >= 70 ? 'GEÇTİ (CB)' : 'ŞARTLI GEÇTİ (CC+)';
-        } else {
-            resultState = 'sad';
-            statusBox.className = base + 'bg-rose-50 border-rose-200 text-rose-700';
-            statusText.innerText = 'KALDI';
-        }
+    if (total >= 70) {
+        resultState = 'happy';
+        statusBox.dataset.tone = 'pass';
+        statusText.textContent = 'Geçti (CB)';
+    } else if (total >= 60) {
+        resultState = 'happy';
+        statusBox.dataset.tone = 'conditional';
+        statusText.textContent = 'Şartlı geçti (CC+)';
     } else {
-        statusBox.classList.add('hidden');
-        resultState = 'idle';
+        resultState = 'sad';
+        statusBox.dataset.tone = 'fail';
+        statusText.textContent = 'Kaldı';
     }
 }
 
 [vizeIn, finalIn].forEach(input => {
-    input.addEventListener('focus', () => {
-        setBearState('typing');
-    });
-
+    input.addEventListener('focus', () => setBearState('typing'));
     input.addEventListener('input', () => {
         calculate();
         setBearState(resultState !== 'idle' ? resultState : 'typing');
     });
-
-    input.addEventListener('blur', () => {
-        setBearState(resultState);
-    });
+    input.addEventListener('blur', () => setBearState(resultState));
 });
+
+resetButton.addEventListener('click', () => {
+    vizeIn.value = '';
+    finalIn.value = '';
+    vizeIn.focus();
+    calculate();
+});
+
+document.getElementById('infoBtn').addEventListener('click', () => methodDialog.showModal());
+
+methodDialog.addEventListener('click', event => {
+    if (event.target !== methodDialog) return;
+    const bounds = methodDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) {
+        methodDialog.close();
+    }
+});
+
+calculate();
+setBearState(resultState);

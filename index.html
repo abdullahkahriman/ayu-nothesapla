@@ -1,18 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5ef">
     <title>AYÜ Not Hesaplama</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
-<body class="bg-mesh min-h-screen flex items-center justify-center p-4 font-sans text-slate-900 relative z-10">
+<body>
+    <header class="site-header shell">
+        <a class="brand" href="./" aria-label="AYÜ Not Hesaplama ana sayfa">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            AYÜ <span class="brand-name">/ Not Hesaplama</span>
+        </a>
+        <button class="method-button" id="infoBtn" type="button"><span aria-hidden="true">?</span> Hesaplama yöntemi</button>
+    </header>
 
-    <div class="bg-white/90 backdrop-blur-xl p-8 rounded-[2.5rem] shadow-2xl w-full max-w-md border border-white/20 relative mt-16">
-
-        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-32 h-32 pointer-events-none">
-            <svg viewBox="0 0 200 215" class="w-full h-full overflow-visible">
+    <main class="shell">
+        <section class="intro" aria-labelledby="pageTitle">
+            <div>
+                <p class="university">Ahmet Yesevi Üniversitesi</p>
+                <h1 id="pageTitle">Finalden kaç<br> <em>almalıyım?</em></h1>
+                <p class="intro-copy">Vize notunu gir, geçmek için finalden kaç puan alman gerektiğini gör.</p>
+            </div>
+            <div class="mascot" aria-hidden="true">
+                <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+                <span class="orbit-label orbit-vize">%30 <small>Vize</small></span>
+                <span class="orbit-label orbit-final">%70 <small>Final</small></span>
+                <svg viewBox="0 0 200 215" class="bear" aria-hidden="true">
                 <circle cx="47" cy="56" r="22" fill="#7a3a0f"/><circle cx="47" cy="56" r="13" fill="#c47a45"/>
                 <circle cx="153" cy="56" r="22" fill="#7a3a0f"/><circle cx="153" cy="56" r="13" fill="#c47a45"/>
                 <circle cx="100" cy="118" r="68" fill="#A0522D"/>
@@ -42,74 +58,68 @@
                 <g id="leftArm"><ellipse cx="28" cy="183" rx="18" ry="24" fill="#8B4513"/></g>
                 <g id="rightArm"><ellipse cx="172" cy="183" rx="18" ry="24" fill="#8B4513"/></g>
             </svg>
-        </div>
-
-        <div class="flex items-center justify-center gap-2 mb-8">
-            <h1 class="text-2xl font-black text-slate-800 tracking-tight">AYÜ Not Hesaplama</h1>
-            <button id="infoBtn" onclick="document.getElementById('infoModal').classList.add('open')"
-                title="Hesaplama yöntemi"
-                class="w-6 h-6 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-600 font-black text-xs flex items-center justify-center transition-colors flex-shrink-0">
-                i
-            </button>
-        </div>
-
-        <div class="space-y-6">
-            <div>
-                <label class="block font-bold text-slate-500 mb-2 ml-1 uppercase text-[10px] tracking-widest">Vize Notu (%30)</label>
-                <input type="number" id="vize" autofocus placeholder="0 - 100"
-                    class="w-full p-4 text-lg border-2 border-slate-100 rounded-2xl focus:border-indigo-400 outline-none transition-all font-bold bg-white shadow-inner">
             </div>
-            <div>
-                <label class="block font-bold text-slate-500 mb-2 ml-1 uppercase text-[10px] tracking-widest">Final Notu (%70)</label>
-                <input type="number" id="final" placeholder="0 - 100"
-                    class="w-full p-4 text-lg border-2 border-slate-100 rounded-2xl focus:border-indigo-400 outline-none transition-all font-bold bg-white shadow-inner">
-            </div>
-        </div>
+        </section>
 
-        <div id="results" class="mt-8 space-y-4 hidden">
-            <div class="p-4 bg-indigo-50 rounded-2xl border border-indigo-100">
-                <div class="flex justify-around items-center">
-                    <div class="text-center">
-                        <span class="block text-slate-400 text-[10px] font-bold uppercase">Doğrudan (CB)</span>
-                        <b id="reqCB" class="text-2xl text-indigo-800 font-black">-</b>
+        <div class="calculator">
+            <section class="input-panel" aria-labelledby="inputsTitle">
+                <div class="panel-heading">
+                    <h2 id="inputsTitle">Sınav notların</h2>
+                    <button id="resetBtn" type="button" class="reset-button" disabled>Sıfırla</button>
+                </div>
+                <div class="field">
+                    <label for="vize">Vize notu <span>%30</span></label>
+                    <div class="input-wrap"><input type="number" id="vize" min="0" max="100" step="any" inputmode="decimal" placeholder="0–100" aria-describedby="vizeError"><span aria-hidden="true">/ 100</span></div>
+                    <p id="vizeError" class="field-error" hidden role="status">0 ile 100 arasında bir not gir.</p>
+                </div>
+                <div class="field">
+                    <label for="final">Final notu <span>%70</span></label>
+                    <div class="input-wrap"><input type="number" id="final" min="0" max="100" step="any" inputmode="decimal" placeholder="0–100" aria-describedby="finalHint finalError"><span aria-hidden="true">/ 100</span></div>
+                    <p id="finalError" class="field-error" hidden role="status">0 ile 100 arasında bir not gir.</p>
+                    <p id="finalHint" class="hint">Ham puanını görmek için final notunu da gir.</p>
+                </div>
+            </section>
+
+            <section class="result-panel" aria-labelledby="resultsTitle">
+                <div class="panel-heading">
+                    <h2 id="resultsTitle">Final hedefin</h2>
+                    <span class="live-label"><span></span> Anlık hesaplama</span>
+                </div>
+                <div class="targets" aria-live="polite" aria-atomic="true">
+                    <div class="target">
+                        <span class="grade grade-direct">CB</span>
+                        <p>Doğrudan geçiş</p>
+                        <div><strong id="reqCB">—</strong> <span>puan</span></div>
                     </div>
-                    <div class="h-8 w-px bg-indigo-200"></div>
-                    <div class="text-center">
-                        <span class="block text-slate-400 text-[10px] font-bold uppercase">Şartlı (CC+)</span>
-                        <b id="reqCC" class="text-2xl text-indigo-800 font-black">-</b>
+                    <div class="target">
+                        <span class="grade grade-conditional">CC+</span>
+                        <p>Şartlı geçiş</p>
+                        <div><strong id="reqCC">—</strong> <span>puan</span></div>
                     </div>
                 </div>
-            </div>
-            <div id="statusBox" class="p-6 rounded-2xl border-2 hidden text-center shadow-lg transition-all duration-500">
-                <p id="totalScore" class="text-5xl font-black mb-2 tracking-tighter">-</p>
-                <p id="statusText" class="font-black uppercase text-xs tracking-[0.3em]"></p>
-            </div>
-        </div>
-
-        <p class="mt-6 text-[10px] text-slate-400 text-center font-medium leading-relaxed">
-            *Bilgi amaçlıdır. Resmî sonuçlar için
-            <a style="color:#4f46e5; text-decoration:underline" href="https://oys.yesevi.edu.tr/">AYÜ</a>
-            öğrenci sistemini kontrol edin.
-        </p>
-    </div>
-
-    <!-- Info Modal -->
-    <div id="infoModal" onclick="if(event.target===this)this.classList.remove('open')">
-        <div id="infoModalBox">
-            <div class="flex items-center justify-between mb-2">
-                <div>
-                    <h2 class="text-base font-black text-slate-800 leading-tight">Hesaplama Yöntemi</h2>
-                    <p class="text-[10px] text-slate-400 mt-0.5">
-                        Ham puan = Vize×0,30 + Final×0,70 &nbsp;·&nbsp; ≥70 → CB &nbsp;·&nbsp; 60–69 → CC+ &nbsp;·&nbsp; &lt;60 → Kalır
-                    </p>
+                <p class="result-hint" id="resultHint">Hedef puanları görmek için vize notunu gir.</p>
+                <div id="statusBox" class="status-box" role="status" aria-atomic="true" hidden>
+                    <div><span>Ham puan</span><strong id="totalScore"></strong></div>
+                    <p id="statusText"></p>
+                    <div class="score-track" aria-hidden="true"><span></span><i></i><i></i></div>
                 </div>
-                <button onclick="document.getElementById('infoModal').classList.remove('open')"
-                    class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 font-bold text-base flex items-center justify-center transition-colors flex-shrink-0 ml-2">
-                    ×
-                </button>
-            </div>
-            <div class="overflow-x-auto">
-                <table>
+            </section>
+        </div>
+        <footer class="footer">
+            <p>Hesaplama bilgi amaçlıdır.</p>
+            <a href="https://oys.yesevi.edu.tr/">AYÜ öğrenci sistemi <span aria-hidden="true">↗</span></a>
+        </footer>
+    </main>
+
+    <dialog id="infoModal" aria-labelledby="methodTitle">
+        <div class="dialog-heading">
+            <h2 id="methodTitle">Hesaplama yöntemi</h2>
+            <form method="dialog"><button class="close-button" aria-label="Kapat" autofocus>×</button></form>
+        </div>
+        <p>Ham puan = (Vize × 0,30) + (Final × 0,70)</p>
+        <p>70 ve üzeri doğrudan geçiş (CB), 60 ve üzeri, 70’in altı şartlı geçiş (CC+), 60’ın altı kalır.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Final hedefleri tablosu">
+            <table>
                     <thead>
                         <tr>
                             <th rowspan="2">VİZE<br>NOTU</th>
@@ -146,10 +156,7 @@
                         <tr><td>0</td><td>0</td><td>100,00</td><td>20</td><td>85,71</td><td>18</td></tr>
                     </tbody>
                 </table>
-            </div>
         </div>
-    </div>
-
-    <script src="script.js"></script>
+    </dialog>
 </body>
 </html>
