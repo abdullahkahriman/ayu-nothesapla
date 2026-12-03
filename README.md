@@ -4,4 +4,4 @@ Ahmet Yesevi Üniversitesi öğrencileri için vize ve final notlarından harf n
 
 Vize notunu gir, geçmek için finalden kaç puan alman gerektiğini anında gör. Final notunu da girersen ham puanın ve harf notun hesaplanır.
 
-**[ayu-nothesapla.vercel.app](https://ayu-nothesapla.vercel.app)**
+**[loquacious-pika-6ed304.netlify.app](https://loquacious-pika-6ed304.netlify.app)**
